@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>Academia Master | Learn with confidence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS.css">
+  <script src="JAVA.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Academia Master home">
+        <span class="brand-mark" aria-hidden="true">AM</span>
+        <span class="brand-name">Academia<span>Master</span></span>
+      </a>
+
+      <p class="side-label">YOUR SPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard" type="button"><span>⌂</span> Dashboard</button>
+        <button class="nav-link student-only" data-view="modules" type="button"><span>▤</span> Learning modules</button>
+        <button class="nav-link" data-view="history" type="button"><span>◷</span> Login history</button>
+      </nav>
+
+      
+        <button id="logoutButton" class="logout-button" type="button">↪ <span>Log out</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuButton" class="menu-button" type="button" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Academia Master <span>/</span> <strong id="breadcrumbPage">Dashboard</strong></div>
+        <div class="topbar-right">
+          <span id="roleBadge" class="role-badge">Student</span>
+          <span id="userAvatar" class="avatar" aria-label="User avatar">S</span>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="dateLabel">YOUR LEARNING SPACE</p>
+            <h1 id="welcomeTitle">Welcome!</h1>
+            <p class="muted" id="welcomeSubtitle">Ready to make progress today?</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">✯<span> </span><strong>✯</strong></div>
+        </div>
+
+        <div id="studentDashboard">
+          <div class="stats-grid">
+            <article class="stat-card progress-stat">
+              <div>
+                <span class="stat-label">OVERALL PROGRESS</span>
+                <strong id="progressNumber">0%</strong>
+                <span id="progressHint" class="stat-hint">Your journey starts here</span>
+              </div>
+              <div id="progressRing" class="progress-ring" aria-label="Overall progress: 0 percent">
+                <span id="ringValue">0%</span>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon purple">▤</span>
+              <span class="stat-label">MODULES COMPLETED</span>
+              <strong class="stat-number"><span id="completedCount">0</span><small> / 5</small></strong>
+              <span class="stat-hint">Pass an activity to complete a module</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon green">✓</span>
+              <span class="stat-label">CORRECT ANSWERS</span>
+              <strong class="stat-number" id="correctCount">0</strong>
+              <span class="stat-hint">Across your activities</span>
+            </article>
+          </div>
+
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR CURRICULUM</p><h2>Programming modules</h2></div>
+            <button class="text-button" data-go="modules" type="button">View all modules →</button>
+          </div>
+          <div id="dashboardModules" class="module-grid"></div>
+
+          <div class="section-heading section-gap">
+            <div><p class="eyebrow">RECENT ACTIVITY</p><h2>Login history</h2></div>
+            <button class="text-button" data-go="history" type="button">See full history →</button>
+          </div>
+          <div class="panel table-wrap">
+            <table>
+              <thead><tr><th>DATE &amp; TIME</th><th>ACCOUNT</th><th>STATUS</th></tr></thead>
+              <tbody id="studentRecentHistory"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="adminDashboard" class="hidden">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon purple">♙</span>
+              <span class="stat-label">TOTAL STUDENTS</span>
+              <strong class="stat-number" id="totalStudents">0</strong>
+              <span class="stat-hint">Student accounts in this demo</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon green">✓</span>
+              <span class="stat-label">MODULES COMPLETED</span>
+              <strong class="stat-number" id="adminCompleted">0</strong>
+              <span class="stat-hint">Across student accounts</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon blue">◷</span>
+              <span class="stat-label">STUDENT SIGN-INS</span>
+              <strong class="stat-number" id="studentLogins">0</strong>
+              <span class="stat-hint">Recorded in this browser</span>
+            </article>
+          </div>
+          <div class="section-heading">
+            <div><p class="eyebrow">STUDENT ACTIVITY</p><h2>Recent login history</h2></div>
+            <button class="text-button" data-go="history" type="button">See full history →</button>
+          </div>
+          <div class="panel table-wrap">
+            <table>
+              <thead><tr><th>DATE &amp; TIME</th><th>STUDENT</th><th>EMAIL</th><th>STATUS</th></tr></thead>
+              <tbody id="adminRecentHistory"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="modulesView" class="view">
+        <div class="page-heading">
+          <p class="eyebrow">LEARN AT YOUR OWN PACE</p>
+          <h1>Learning modules</h1>
+          <p class="muted">Read a short lesson, then try the 10-question multiple-choice activity.</p>
+        </div>
+        <div id="allModules" class="module-grid"></div>
+      </section>
+
+      <section id="historyView" class="view">
+        <div class="page-heading">
+          <p class="eyebrow">YOUR ACTIVITY</p>
+          <h1>Login history</h1>
+          <p id="historyDescription" class="muted">A timestamped record of your recent sign-ins.</p>
+        </div>
+        <div class="panel table-wrap">
+          <table>
+            <thead id="fullHistoryHead"></thead>
+            <tbody id="fullHistory"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Separate role tabs provide the student and administrator demo accounts. -->
+  <div id="loginOverlay" class="login-overlay">
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="login-brand">
+        <span class="brand-mark large" aria-hidden="true">AM</span>
+        <div class="brand-name">Academia<span>Master</span></div>
+      </div>
+      <p class="eyebrow centered">A LITTLE PROGRESS, EVERY DAY</p>
+      <h1 id="loginTitle">Welcome to your<br><span>learning journey.</span></h1>
+      <p class="login-intro">Sign in to learn, track your progress, and celebrate how far you’ve come.</p>
+
+      <div class="role-switch" role="tablist" aria-label="Choose account type">
+        <button class="role-option selected" data-role="student" type="button" role="tab" aria-selected="true">Student</button>
+        <button class="role-option" data-role="admin" type="button" role="tab" aria-selected="false">Admin</button>
+      </div>
+
+      <form id="loginForm">
+        <label for="emailInput">Email address</label>
+        <input id="emailInput" type="email" autocomplete="username" placeholder="you@example.com" required>
+        <label for="passwordInput">Password</label>
+        <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <p id="loginError" class="form-error" aria-live="polite"></p>
+        <button class="primary-button full-width" type="submit">Sign in <span>→</span></button>
+      </form>
+      <div class="demo-hint">
+        <strong>Demo account</strong>
+        <span id="demoCredentials">student@academiamaster.com · student123</span>
+      </div>
+      <p class="login-footnote">Your learning journey starts here.</p>
+    </section>
+  </div>
+
+  <!-- Lessons and multiple-choice activities appear in this dialog. -->
+  <div id="moduleModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="module-modal">
+      <button id="closeModal" class="modal-close" type="button" aria-label="Close module">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
